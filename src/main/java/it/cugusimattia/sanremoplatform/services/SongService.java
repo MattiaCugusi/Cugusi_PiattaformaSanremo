@@ -1,9 +1,11 @@
 package it.cugusimattia.sanremoplatform.services;
 
+import java.util.InputMismatchException;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import it.cugusimattia.sanremoplatform.exceptions.ResourceNotFoundException;
 import it.cugusimattia.sanremoplatform.models.Song;
 import it.cugusimattia.sanremoplatform.repositories.SongRepository;
 
@@ -18,6 +20,15 @@ public class SongService {
 	
 	public List<Song> getAll(){
 		return this.songrepository.findAll();
+	}
+	
+	public Song getById(Long id) throws ResourceNotFoundException {
+		Song song = this.songrepository.findById(id).orElseThrow(
+				() -> new ResourceNotFoundException("Canzone con Id " + id + " non trovata")
+
+		);
+		
+		return song;
 	}
 	
 	

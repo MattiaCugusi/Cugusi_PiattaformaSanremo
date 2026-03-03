@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import it.cugusimattia.sanremoplatform.exceptions.ResourceNotFoundException;
 import it.cugusimattia.sanremoplatform.models.Song;
 import it.cugusimattia.sanremoplatform.services.SongService;
 import jakarta.validation.Valid;
@@ -36,12 +37,14 @@ public class SongController {
 		return ResponseEntity.ok(events);
 	}
 	
-	/*
+	
 	@GetMapping("/{id}")
 	public ResponseEntity<Song> getById(@PathVariable Long id) throws ResourceNotFoundException {
 		Song song = this.songService.getById(id);
 		return ResponseEntity.ok(song);
 	}
+	
+	/*
 	
 	@PostMapping("api/events")
 	public ResponseEntity<Event> store(
