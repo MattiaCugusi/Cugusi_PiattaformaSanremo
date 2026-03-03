@@ -1,0 +1,12 @@
+server:
+  port: 8087
+spring:
+  application:
+    name: SanremoPlatform
+  datasource:
+    url: jdbc:mysql://localhost:3305/sanremo
+    username: root
+    password: sanremo26
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    show-sql: true

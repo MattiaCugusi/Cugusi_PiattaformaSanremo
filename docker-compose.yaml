@@ -1,0 +1,25 @@
+services:
+  mysql:
+    image: mysql:9.1.0
+    container_name: sanremo_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: sanremo26
+      MYSQL_DATABASE: sanremo
+    ports:
+      - "3305:3306"
+    volumes:
+      - sanremo_platform_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: sanremo_container
+    ports:
+      - "8094:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_ARBITRARY: 1
+    depends_on:
+      - mysql
+
+volumes:
+  sanremo_platform_data:
