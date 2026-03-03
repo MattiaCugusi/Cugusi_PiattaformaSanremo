@@ -78,16 +78,15 @@ public class SongController {
 		return ResponseEntity.status(HttpStatus.OK).body(songUpdated);
 	}
 	
-	/*
 	
-	@DeleteMapping("api/events/{id}")
+	@DeleteMapping("/{id}")
 	public ResponseEntity<?> destroy(@PathVariable Long id) throws ResourceNotFoundException {
-		this.eventService.getById(id);
-		this.eventService.deleteEventById(id);
+		this.songService.getById(id);
+		this.songService.deleteEventById(id);
 		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(null);
 	}
 	
-	*/
+
 	
 
 }

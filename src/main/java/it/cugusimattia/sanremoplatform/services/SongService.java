@@ -43,4 +43,9 @@ public class SongService {
 		return songUpdated;
 	}
 	
+	public void deleteEventById(Long id) {
+		this.songrepository.deleteById(id);
+		
+	}
+	
 }
