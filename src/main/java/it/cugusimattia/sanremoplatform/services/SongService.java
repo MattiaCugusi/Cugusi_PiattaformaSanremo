@@ -37,5 +37,10 @@ public class SongService {
 		
 	}
 	
+	public Song updateSong(Long id, Song requestSong) throws ResourceNotFoundException {
+		requestSong.setId(id);
+		Song songUpdated = this.songrepository.save(requestSong);
+		return songUpdated;
+	}
 	
 }

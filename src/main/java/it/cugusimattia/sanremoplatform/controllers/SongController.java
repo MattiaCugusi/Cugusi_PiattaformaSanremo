@@ -61,11 +61,11 @@ public class SongController {
 	}
 	
 	
-	/*
+	
 	 
-	@PutMapping("api/events/{id}")
-	public ResponseEntity<Event> update(@PathVariable Long id,
-		@Valid @RequestBody Event eventRequest,
+	@PutMapping("/{id}")
+	public ResponseEntity<Song> update(@PathVariable Long id,
+		@Valid @RequestBody Song songRequest,
 		BindingResult result
 	) throws BadRequestException, ResourceNotFoundException {
 		if(result.hasErrors()) {
@@ -73,10 +73,12 @@ public class SongController {
 			result.getAllErrors().forEach( error -> errors.add(error.getDefaultMessage()));
 			throw new BadRequestException(errors);
 		}
-		this.eventService.getById(id);
-		Event eventUpdated = this.eventService.updateEvent(id,eventRequest);
-		return ResponseEntity.status(HttpStatus.OK).body(eventUpdated);
+		this.songService.getById(id);
+		Song songUpdated = this.songService.updateSong(id,songRequest);
+		return ResponseEntity.status(HttpStatus.OK).body(songUpdated);
 	}
+	
+	/*
 	
 	@DeleteMapping("api/events/{id}")
 	public ResponseEntity<?> destroy(@PathVariable Long id) throws ResourceNotFoundException {
