@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import it.cugusimattia.sanremoplatform.exceptions.BadRequestException;
 import it.cugusimattia.sanremoplatform.exceptions.ResourceNotFoundException;
 import it.cugusimattia.sanremoplatform.models.Song;
 import it.cugusimattia.sanremoplatform.services.SongService;
@@ -44,11 +45,10 @@ public class SongController {
 		return ResponseEntity.ok(song);
 	}
 	
-	/*
 	
-	@PostMapping("api/events")
-	public ResponseEntity<Event> store(
-		@Valid @RequestBody Event requestEvent,
+	@PostMapping()
+	public ResponseEntity<Song> store(
+		@Valid @RequestBody Song requestSong,
 		BindingResult result
 	) throws BadRequestException {
 		if(result.hasErrors()) {
@@ -56,11 +56,12 @@ public class SongController {
 			result.getAllErrors().forEach( error -> errors.add(error.getDefaultMessage()));
 			throw new BadRequestException(errors);
 		}
-		Event eventInserted = this.eventService.insertEvent(requestEvent);
-		return new ResponseEntity<>(eventInserted, HttpStatus.CREATED);
+		Song songInserted = this.songService.insertSong(requestSong);
+		return new ResponseEntity<>(songInserted, HttpStatus.CREATED);
 	}
 	
 	
+	/*
 	 
 	@PutMapping("api/events/{id}")
 	public ResponseEntity<Event> update(@PathVariable Long id,

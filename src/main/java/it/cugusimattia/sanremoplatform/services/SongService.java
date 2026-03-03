@@ -31,6 +31,11 @@ public class SongService {
 		return song;
 	}
 	
+	public Song insertSong(Song song) {
+		Song songInserted = this.songrepository.save(song);
+		return songInserted;
+		
+	}
 	
 	
 }

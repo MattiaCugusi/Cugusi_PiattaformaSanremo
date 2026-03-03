@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,6 +24,6 @@ public class Song {
 	private String artist;
 	@NotEmpty(message = "song name required")
 	private String song;
-	@NotEmpty(message = "song duration required")
+	@NotNull(message = "song duration required")
 	private int duration;
 }
