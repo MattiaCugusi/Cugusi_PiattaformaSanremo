@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,9 +30,9 @@ public class Artist {
 	@NotEmpty(message = "artist's country required")
 	private String country;
 	
-	@NotEmpty(message = "artist's debut date required")
+	@NotNull(message = "artist's debut date required")
 	private LocalDate debutDate;
 	
-	@NotEmpty(message = "artist's active value required")
+	@NotNull(message = "artist's active value required")
 	private boolean active;
 }

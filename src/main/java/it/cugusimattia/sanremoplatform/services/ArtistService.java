@@ -32,4 +32,10 @@ public class ArtistService {
 		return artist;
 	}
 	
+	public Artist insertArtist(Artist artist) {
+		Artist artistInserted = this.artistrepository.save(artist);
+		
+		return artistInserted;
+	}
+	
 }
