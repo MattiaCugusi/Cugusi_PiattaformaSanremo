@@ -43,4 +43,8 @@ public class ArtistService {
 		Artist artistUpdate = artistrepository.save(artist);
 		return artistUpdate;
 	}
+	
+	public void deleteArtistById(Long id) {
+		this.artistrepository.deleteById(id);
+	}
 }
