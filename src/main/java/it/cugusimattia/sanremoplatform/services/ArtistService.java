@@ -38,4 +38,9 @@ public class ArtistService {
 		return artistInserted;
 	}
 	
+	public Artist updateArtist(Long id, Artist artist) throws ResourceNotFoundException{
+		artist.setId(id);
+		Artist artistUpdate = artistrepository.save(artist);
+		return artistUpdate;
+	}
 }
